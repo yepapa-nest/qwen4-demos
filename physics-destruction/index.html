@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>물리엔진 파괴 — InstancedMesh 탑 파괴 시뮬레이션</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
+      "cannon-es": "https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/dist/cannon-es.js"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="hud">
+    <div id="title">물리엔진 파괴 · 500개 InstancedMesh</div>
+    <div id="load">로딩 중…</div>
+    <div id="stat">화면 클릭 → 금속 구체 발사 (강한 충돌 시 블록이 붉어짐)</div>
+    <div id="hint">클릭: 발사 · 드래그: 시점 회전 · 휠/핀치: 확대축소 · 우클릭 드래그: 이동</div>
+  </div>
+  <button id="reset">탑 초기화</button>
+  <script>
+    // 모듈 로드 실패(CDN 차단 등) 시 원인을 HUD에 표시
+    window.addEventListener('error', (e) => {
+      const el = document.getElementById('load');
+      if (el) el.textContent = '⚠ 로드 오류: ' + (e.message || e.type);
+    }, true);
+  </script>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

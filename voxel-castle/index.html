@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voxel Castle — Three.js</title>
+<link rel="stylesheet" href="index.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<div id="app"></div>
+
+<div id="ui">
+  <h1>🏰 Voxel Castle</h1>
+  <p>Drag to orbit · scroll to zoom · right-drag to pan.<br>Everything you see is voxel geometry rendered with Three.js.</p>
+  <div class="row">
+    <button id="btn-mode">☀ Day</button>
+    <button id="btn-spin">⟳ Auto-orbit</button>
+  </div>
+  <div class="row">
+    <button class="view" data-view="overview">Panorama</button>
+    <button class="view" data-view="gate">Gate</button>
+    <button class="view" data-view="keep">Keep</button>
+  </div>
+</div>
+
+<div id="loading">Building the castle…</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>셰이더 테스트 · 유리 구체와 절차적 수면</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #05070c; }
+  body { font: 13px/1.5 ui-monospace, 'SFMono-Regular', Menlo, monospace; color: #d8e6f0; }
+  #view { display: block; width: 100vw; height: 100vh; touch-action: none; cursor: crosshair; }
+
+  #hud {
+    position: fixed; top: 14px; left: 14px; padding: 12px 14px;
+    background: rgba(6, 12, 20, .58); backdrop-filter: blur(8px);
+    border: 1px solid rgba(140, 200, 230, .18); border-radius: 10px;
+    transition: opacity .25s ease; white-space: nowrap;
+  }
+  #hud.off { opacity: 0; pointer-events: none; }
+  #hud h1 { margin: 0 0 8px; font-size: 13px; letter-spacing: .04em; color: #9fe8ff; }
+  #hud dl { display: grid; grid-template-columns: auto auto; gap: 2px 12px; margin: 0 0 8px; font-size: 12px; }
+  #hud dt { color: #7f96a6; }
+  #hud dd { margin: 0; color: #e7f4fb; }
+  #hud ul { margin: 0; padding: 0; list-style: none; font-size: 11.5px; color: #93a9b8; }
+  #hud ul b { color: #cfe6f2; font-weight: 600; }
+</style>
+
+<!-- Three.js 는 CDN 의 ESM 빌드만 사용한다. 모델·텍스처 등 외부 "에셋"은 전혀 쓰지 않고,
+     모든 지오메트리와 환경맵(하늘·구름·별·글로우)은 셰이더에서 절차적으로 생성한다. -->
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<canvas id="view"></canvas>
+
+<div id="hud">
+  <h1>유리 구체 · 절차적 수면</h1>
+  <dl>
+    <dt>FPS</dt><dd><span id="fps">--</span></dd>
+    <dt>렌더</dt><dd id="res">--</dd>
+    <dt>파문</dt><dd><span id="count">0</span> / 12 슬롯</dd>
+  </dl>
+  <ul>
+    <li><b>왼쪽 클릭 · 드래그</b> — 그 자리에 파문 발생</li>
+    <li><b>오른쪽 드래그</b> — 카메라 회전 · <b>휠</b> — 확대</li>
+    <li><b>H</b> — 정보 숨김 · <b>R</b> — 파문 지우기</li>
+    <li>구체 반사·굴절 = CubeCamera 실시간 갱신 (IOR 1.5)</li>
+  </ul>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
